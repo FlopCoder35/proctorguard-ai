@@ -247,7 +247,7 @@ export function ReviewerDashboard({ initialSessionId = null }) {
       <div className="panel-card auth-gate-card">
         <h2>Proctor / Reviewer Authentication</h2>
         <p className="muted-text">
-          Reviewer passcode protection is enabled on this server. Sign in to inspect recorded sessions, live SSE feeds, and evidence exports.
+          Enter your reviewer passcode to inspect recorded exam sessions and audit evidence.
         </p>
         {authError && (
           <div className="inline-alert inline-alert-danger">
@@ -291,10 +291,10 @@ export function ReviewerDashboard({ initialSessionId = null }) {
               <h2>Recorded Sessions</h2>
               <div className="status-badges-row">
                 <span className={`pill ${liveStatus === 'connected' ? 'pill-success' : 'pill-warn'}`}>
-                  {liveStatus === 'connected' ? 'Live SSE Feed' : 'Reconnecting'}
+                  {liveStatus === 'connected' ? 'Live Monitoring' : 'Reconnecting'}
                 </span>
                 <span className="pill pill-info">
-                  {storageMode === 'postgres' ? 'PostgreSQL' : synced ? 'File Store' : 'Local Cache'}
+                  {storageMode === 'postgres' ? 'Cloud Synced' : synced ? 'Synced' : 'Local Cache'}
                 </span>
               </div>
             </div>

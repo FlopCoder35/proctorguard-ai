@@ -716,10 +716,10 @@ export function App() {
             }`}
           >
             {serverOnline === true
-              ? 'Evidence Server Connected'
+              ? 'System Connected'
               : serverOnline === false
-                ? 'Offline (Local Cache Mode)'
-                : 'Checking Server...'}
+                ? 'Offline Mode'
+                : 'Connecting...'}
           </span>
 
           <button
