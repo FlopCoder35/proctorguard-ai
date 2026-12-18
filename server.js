@@ -550,10 +550,22 @@ export function createApp({
 const isMainModule =
   process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
+async function initStorageWithRetry(storage, maxAttempts = 5, delayMs = 2000) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      await storage.init();
+      return;
+    } catch (error) {
+      if (attempt === maxAttempts) throw error;
+      console.warn(`Storage init attempt ${attempt} failed (${error.message}); retrying in ${delayMs}ms...`);
+      await new Promise(resolve => setTimeout(resolve, delayMs));
+    }
+  }
+}
+
 if (isMainModule) {
   const app = createApp();
-  app.locals.storage
-    .init()
+  initStorageWithRetry(app.locals.storage)
     .then(() => {
       app.listen(PORT, () => {
         console.log(
